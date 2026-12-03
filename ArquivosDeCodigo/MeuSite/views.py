@@ -439,7 +439,7 @@ def CheckupInteligente(request):
 
         return redirect('InicioLogado')
 
-    idade = date.today().year - perfil.data_nascimento.year
+    idade = date.today().year - perfil.data_nascimento.year - ((date.today().month, date.today().day) < (perfil.data_nascimento.month, perfil.data_nascimento.day))
     sexo = perfil.sexo
 
     fuma = perfil.fuma
